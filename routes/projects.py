@@ -46,34 +46,25 @@ def get_router(app: FastAPI) -> APIRouter:
 
 
     @router.post("", status_code=201, response_model=CreateProjectResponse)
-    async def project(
-        project: NewProject, 
-        request: Request):
+    async def project(project: NewProject, request: Request):
 
         return await app.projects.create_project(project, user=request.state.current_user)
 
 
     @router.get("/{project_id}", response_model=SingleProjectResponse)
-    async def get_project(
-        project_id: str, 
-        current_user: UserModel = Depends(get_current_user)):
+    async def get_project(project_id: str, request: Request):
 
         return await app.projects.get_project_by_id(project_id, user=request.state.current_user)
 
 
     @router.delete("/{project_id}")
-    async def delete_project(
-        project_id: str, 
-        current_user: UserModel = Depends(get_current_user)) -> bool:
+    async def delete_project(project_id: str, request: Request) -> bool:
 
         return await app.projects.delete_project(project_id, user=request.state.current_user)
 
 
     @router.post("/{project_id}/tasks", status_code=201, response_model=SingleProjectResponse)
-    async def add_task_to_project(
-        project_id:str, 
-        task: NewTask, 
-        current_user: UserModel = Depends(get_current_user)):
+    async def add_task_to_project(project_id:str, task: NewTask, request: Request):
 
         return await app.projects.add_task(project_id, task, user=request.state.current_user)
 
@@ -83,7 +74,7 @@ def get_router(app: FastAPI) -> APIRouter:
         project_id: str, 
         task_id: str, 
         status: TaskStatusUpdate, 
-        current_user: UserModel = Depends(get_current_user)):
+        request: Request):
 
         return await app.projects.update_project_task_status(project_id, task_id, status.is_completed, user=request.state.current_user)
 
