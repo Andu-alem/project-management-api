@@ -1,30 +1,11 @@
 # Python specific
 __pycache__/
-*.py[cod]
-*.pyo
-*.pyd
 *.env
 *.venv
-env/
 venv/
-ENV/
-VENV/
-*.egg
-*.egg-info/
-dist/
-build/
 *.log
-
-# FastAPI specific
-instance/
-*.db
-*.sqlite3
 
 # IDE specific
 .vscode/
 .idea/
 *.iml
-
-# OS specific
-.DS_Store
-Thumbs.db
